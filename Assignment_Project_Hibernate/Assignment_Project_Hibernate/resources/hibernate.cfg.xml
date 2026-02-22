@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- DB Connection -->
+        <property name="hibernate.connection.driver_class">
+            org.postgresql.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:postgresql://localhost:5433/hibernate
+        </property>
+
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">tiger</property>
+
+        <!-- Dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.PostgreSQLDialect
+        </property>
+
+        <!-- Automatically Create Tables -->
+        <property name="hibernate.hbm2ddl.auto">create</property><!-- update,create-drop -->
+        <property name="hibernate.show_sql">true</property><!--	should not been show in prod-->
+        <!-- XML Mapping Files -->
+        <mapping resource="Product.hbm.xml"/>
+        <mapping resource="Order.hbm.xml"/>
+
+    </session-factory>
+</hibernate-configuration>

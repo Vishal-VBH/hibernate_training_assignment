@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<hibernate-mapping>
+    <class name="com.assignment.ordermanagement.entity.Order" table="orders">
+        <id name="orderId" column="orderId">
+            <generator class="identity"/>
+        </id>
+      <property name="orderDate" type="timestamp"/>
+
+
+        <property name="orderType"/>
+        <property name="quantity" column="quantity" type="int"/>
+        
+        <many-to-one name="product" column="prodId"
+                     class="com.assignment.ordermanagement.entity.Product"
+                     not-null="true"/>
+    </class>
+</hibernate-mapping>

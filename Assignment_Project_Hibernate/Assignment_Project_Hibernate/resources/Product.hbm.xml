@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<hibernate-mapping>
+    <class name="com.assignment.ordermanagement.entity.Product" table="product">
+        <id name="prodId" column="prodId">
+            <generator class="identity"/>
+        </id>
+        <property name="prodName"/>
+        <property name="prodDesc"/>
+        <property name="price"/>
+        <property name="stock" column="stock" type="int"/>
+        
+       <set name="orders" cascade="all-delete-orphan">
+    <key column="prodId"/>
+    <one-to-many class="com.assignment.ordermanagement.entity.Order"/>
+</set>
+       
+    </class>
+    </hibernate-mapping>
