@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+                        http://www.springframework.org/schema/beans/spring-beans.xsd
+                        http://www.springframework.org/schema/context
+                        http://www.springframework.org/schema/context/spring-context.xsd">
+                        
+     <context:annotation-config/>  
+     <bean id="person" class="com.training.spring.Person" scope="prototype" > 
+	<!-- <bean id="person" class="com.training.spring.Person" scope="prototype" autowire = "byType">	 -->
+	<!-- <bean id="person" class="com.training.spring.Person" scope="prototype" autowire = "byName">  -->
+		<property name="firstName" value="John">
+		</property> <!-- Internally uses Setter and Getter injection @Data -->
+		<constructor-arg type="int" value="23" /> <!-- Constructor injection -->
+		<!-- <property name="car" ref="carId"></property> -->
+	</bean>
+
+	<bean id="car" class="com.training.spring.Car" scope="prototype">
+		<property name="make" value="By Mercedes">
+		</property> <!-- Internally uses Setter and Getter injection @Data -->
+		<constructor-arg type="int" value="2026" /> <!-- Constructor injection -->
+		<constructor-arg type="String" value="BENZ" /> <!-- Constructor injection -->
+		<constructor-arg type="String" value="by mercedes" /> <!-- Constructor injection -->
+	</bean>
+
+
+</beans>
