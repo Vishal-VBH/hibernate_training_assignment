@@ -23,6 +23,7 @@
 		<constructor-arg type="int" value="2026" /> <!-- Constructor injection -->
 		<constructor-arg type="String" value="BENZ" /> <!-- Constructor injection -->
 		<constructor-arg type="String" value="by mercedes" /> <!-- Constructor injection -->
+		
 	</bean>
 
 
